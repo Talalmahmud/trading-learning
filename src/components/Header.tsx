@@ -5,19 +5,21 @@ import { usePathname } from "next/navigation";
 import { TrendingUp, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/courses", label: "Courses" },
-  { href: "/glossary", label: "Glossary" },
-  { href: "/quiz", label: "Quiz" },
-  { href: "/calculator", label: "Calculator" },
-  { href: "/dashboard", label: "Dashboard" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { lang, setLang, t } = useLanguage();
+
+  const navLinks = [
+    { href: "/", key: "nav_home" },
+    { href: "/courses", key: "nav_courses" },
+    { href: "/glossary", key: "nav_glossary" },
+    { href: "/quiz", key: "nav_quiz" },
+    { href: "/calculator", key: "nav_calculator" },
+    { href: "/dashboard", key: "nav_dashboard" },
+  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
@@ -43,17 +45,45 @@ export default function Header() {
                   : "text-muted-foreground"
               )}
             >
-              {link.label}
+              {t(link.key)}
             </Link>
           ))}
         </nav>
 
-        <button
-          className="md:hidden p-2 text-muted-foreground"
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          {/* Language toggle */}
+          <div className="flex items-center rounded-lg border border-border/50 bg-muted/20 p-0.5 text-xs font-semibold">
+            <button
+              onClick={() => setLang("en")}
+              className={cn(
+                "rounded-md px-2.5 py-1 transition-colors",
+                lang === "en"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              EN
+            </button>
+            <button
+              onClick={() => setLang("bn")}
+              className={cn(
+                "rounded-md px-2.5 py-1 transition-colors",
+                lang === "bn"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              বাং
+            </button>
+          </div>
+
+          <button
+            className="md:hidden p-2 text-muted-foreground"
+            onClick={() => setMobileOpen(!mobileOpen)}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
@@ -70,7 +100,7 @@ export default function Header() {
                   : "text-muted-foreground"
               )}
             >
-              {link.label}
+              {t(link.key)}
             </Link>
           ))}
         </nav>

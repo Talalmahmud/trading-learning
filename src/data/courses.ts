@@ -1,15 +1,20 @@
 export type Lesson = {
   id: string;
   title: string;
+  titleBn?: string;
   duration: string;
   content: string;
+  contentBn?: string;
   keyPoints: string[];
+  keyPointsBn?: string[];
 };
 
 export type Course = {
   id: string;
   title: string;
+  titleBn?: string;
   description: string;
+  descriptionBn?: string;
   level: "Beginner" | "Intermediate" | "Advanced";
   duration: string;
   lessons: Lesson[];

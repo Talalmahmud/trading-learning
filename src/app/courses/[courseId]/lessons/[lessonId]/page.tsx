@@ -10,6 +10,8 @@ import { Separator } from "@/components/ui/separator";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { courses } from "@/data/courses";
+import { coursesBn } from "@/data/courses-bn";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 function renderMarkdown(content: string) {
   const lines = content.split("\n");
@@ -26,17 +28,13 @@ function renderMarkdown(content: string) {
         <table className="min-w-full text-sm border-collapse">
           <thead>
             <tr className="border-b border-border">
-              {headers.map((h, j) => (
-                <th key={j} className="px-3 py-2 text-left font-semibold text-foreground bg-muted/40">{h}</th>
-              ))}
+              {headers.map((h, j) => <th key={j} className="px-3 py-2 text-left font-semibold text-foreground bg-muted/40">{h}</th>)}
             </tr>
           </thead>
           <tbody>
             {rows.map((row, j) => (
               <tr key={j} className="border-b border-border/50 hover:bg-muted/20">
-                {row.map((cell, k) => (
-                  <td key={k} className="px-3 py-2 text-muted-foreground">{cell}</td>
-                ))}
+                {row.map((cell, k) => <td key={k} className="px-3 py-2 text-muted-foreground">{cell}</td>)}
               </tr>
             ))}
           </tbody>
@@ -48,14 +46,8 @@ function renderMarkdown(content: string) {
 
   while (i < lines.length) {
     const line = lines[i];
-
-    if (line.startsWith("|")) {
-      tableBuffer.push(line);
-      i++;
-      continue;
-    } else if (tableBuffer.length > 0) {
-      flushTable(`table-${i}`);
-    }
+    if (line.startsWith("|")) { tableBuffer.push(line); i++; continue; }
+    else if (tableBuffer.length > 0) flushTable(`table-${i}`);
 
     if (line.startsWith("## ")) {
       elements.push(<h2 key={i} className="text-xl font-bold mt-8 mb-3 text-foreground">{line.slice(3)}</h2>);
@@ -66,10 +58,7 @@ function renderMarkdown(content: string) {
     } else if (line.startsWith("```")) {
       const codeLines: string[] = [];
       i++;
-      while (i < lines.length && !lines[i].startsWith("```")) {
-        codeLines.push(lines[i]);
-        i++;
-      }
+      while (i < lines.length && !lines[i].startsWith("```")) { codeLines.push(lines[i]); i++; }
       elements.push(
         <pre key={i} className="my-4 overflow-x-auto rounded-lg bg-muted/60 p-4 text-sm font-mono text-foreground border border-border/50">
           <code>{codeLines.join("\n")}</code>
@@ -77,10 +66,7 @@ function renderMarkdown(content: string) {
       );
     } else if (line.startsWith("- ") || line.startsWith("* ")) {
       const items: string[] = [line.slice(2)];
-      while (i + 1 < lines.length && (lines[i + 1].startsWith("- ") || lines[i + 1].startsWith("* "))) {
-        i++;
-        items.push(lines[i].slice(2));
-      }
+      while (i + 1 < lines.length && (lines[i + 1].startsWith("- ") || lines[i + 1].startsWith("* "))) { i++; items.push(lines[i].slice(2)); }
       elements.push(
         <ul key={i} className="my-3 space-y-1.5 pl-4">
           {items.map((item, j) => (
@@ -91,18 +77,11 @@ function renderMarkdown(content: string) {
           ))}
         </ul>
       );
-    } else if (line.trim() === "") {
-      // skip blank lines
-    } else {
-      elements.push(
-        <p key={i} className="my-3 text-sm leading-7 text-muted-foreground"
-          dangerouslySetInnerHTML={{ __html: inlineFormat(line) }}
-        />
-      );
+    } else if (line.trim() !== "") {
+      elements.push(<p key={i} className="my-3 text-sm leading-7 text-muted-foreground" dangerouslySetInnerHTML={{ __html: inlineFormat(line) }} />);
     }
     i++;
   }
-
   if (tableBuffer.length > 0) flushTable("table-end");
   return elements;
 }
@@ -113,23 +92,28 @@ function inlineFormat(text: string) {
     .replace(/`(.+?)`/g, "<code class='rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground'>$1</code>");
 }
 
-export default function LessonPage({
-  params,
-}: {
-  params: Promise<{ courseId: string; lessonId: string }>;
-}) {
+export default function LessonPage({ params }: { params: Promise<{ courseId: string; lessonId: string }> }) {
   const { courseId, lessonId } = use(params);
+  const { t, lang } = useLanguage();
+  const isBn = lang === "bn";
+
   const course = courses.find((c) => c.id === courseId);
   if (!course) notFound();
-
   const lessonIndex = course.lessons.findIndex((l) => l.id === lessonId);
   if (lessonIndex === -1) notFound();
 
   const lesson = course.lessons[lessonIndex];
   const prevLesson = course.lessons[lessonIndex - 1];
   const nextLesson = course.lessons[lessonIndex + 1];
-
   const [completed, setCompleted] = useState(false);
+
+  const bnCourse = coursesBn[courseId];
+  const bnLesson = bnCourse?.lessons?.[lessonId];
+
+  const courseTitle  = isBn && bnCourse?.titleBn ? bnCourse.titleBn : course.title;
+  const lessonTitle  = isBn && bnLesson?.titleBn  ? bnLesson.titleBn  : lesson.title;
+  const keyPoints    = isBn && bnLesson?.keyPointsBn ? bnLesson.keyPointsBn : lesson.keyPoints;
+  const content      = isBn && bnLesson?.contentBn   ? bnLesson.contentBn   : lesson.content;
 
   const markComplete = async () => {
     setCompleted(true);
@@ -139,95 +123,73 @@ export default function LessonPage({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ lessonId: `${courseId}:${lessonId}` }),
       });
-    } catch {
-      // silent fail — UI still updates
-    }
+    } catch { /* silent */ }
   };
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      {/* Breadcrumb */}
       <div className="flex items-center gap-1.5 text-sm text-muted-foreground mb-8">
-        <Link href="/courses" className="hover:text-foreground transition-colors">Courses</Link>
+        <Link href="/courses" className="hover:text-foreground transition-colors">{t("lesson_breadcrumb_courses")}</Link>
         <span>/</span>
-        <Link href={`/courses/${courseId}`} className="hover:text-foreground transition-colors">{course.title}</Link>
+        <Link href={`/courses/${courseId}`} className="hover:text-foreground transition-colors">{courseTitle}</Link>
         <span>/</span>
-        <span className="text-foreground truncate">{lesson.title}</span>
+        <span className="text-foreground truncate">{lessonTitle}</span>
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_280px]">
-        {/* Main Content */}
         <div>
           <div className="mb-2 flex items-center gap-2">
             <Badge variant="outline" className="text-xs">
-              Lesson {lessonIndex + 1} of {course.lessons.length}
+              {t("lesson_badge_lesson")} {lessonIndex + 1} {t("lesson_badge_of")} {course.lessons.length}
             </Badge>
             <span className="flex items-center gap-1 text-xs text-muted-foreground">
               <Clock className="h-3 w-3" /> {lesson.duration}
             </span>
           </div>
-          <h1 className="text-3xl font-bold mb-6">{lesson.title}</h1>
-
-          <div className="prose-custom">
-            {renderMarkdown(lesson.content)}
-          </div>
+          <h1 className="text-3xl font-bold mb-6">{lessonTitle}</h1>
+          <div>{renderMarkdown(content)}</div>
 
           <Separator className="my-8" />
 
-          {/* Mark Complete + Navigation */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <button
               onClick={markComplete}
               disabled={completed}
               className={cn(
                 "flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all",
-                completed
-                  ? "bg-green-500/20 text-green-400 cursor-default"
-                  : "bg-primary text-primary-foreground hover:bg-primary/80"
+                completed ? "bg-green-500/20 text-green-400 cursor-default" : "bg-primary text-primary-foreground hover:bg-primary/80"
               )}
             >
               <CheckCircle className="h-4 w-4" />
-              {completed ? "Lesson Complete!" : "Mark as Complete"}
+              {completed ? t("lesson_completed") : t("lesson_mark_complete")}
             </button>
-
             <div className="flex gap-3">
               {prevLesson && (
-                <Link
-                  href={`/courses/${courseId}/lessons/${prevLesson.id}`}
-                  className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
-                >
-                  <ArrowLeft className="mr-1.5 h-4 w-4" /> Previous
+                <Link href={`/courses/${courseId}/lessons/${prevLesson.id}`} className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
+                  <ArrowLeft className="mr-1.5 h-4 w-4" /> {t("lesson_prev")}
                 </Link>
               )}
               {nextLesson ? (
-                <Link
-                  href={`/courses/${courseId}/lessons/${nextLesson.id}`}
-                  className={cn(buttonVariants({ size: "sm" }))}
-                >
-                  Next <ArrowRight className="ml-1.5 h-4 w-4" />
+                <Link href={`/courses/${courseId}/lessons/${nextLesson.id}`} className={cn(buttonVariants({ size: "sm" }))}>
+                  {t("lesson_next")} <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Link>
               ) : (
-                <Link
-                  href={`/courses/${courseId}`}
-                  className={cn(buttonVariants({ size: "sm" }))}
-                >
-                  Finish Course <ArrowRight className="ml-1.5 h-4 w-4" />
+                <Link href={`/courses/${courseId}`} className={cn(buttonVariants({ size: "sm" }))}>
+                  {t("lesson_finish")} <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Link>
               )}
             </div>
           </div>
         </div>
 
-        {/* Sidebar */}
         <div className="space-y-5">
-          {/* Key Points */}
           <Card className="border-border/50">
             <CardContent className="pt-5">
               <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-primary" /> Key Takeaways
+                <BookOpen className="h-4 w-4 text-primary" /> {t("lesson_key_takeaways")}
               </h3>
               <ul className="space-y-2">
-                {lesson.keyPoints.map((point, i) => (
+                {keyPoints.map((point, i) => (
                   <li key={i} className="flex gap-2 text-xs text-muted-foreground leading-relaxed">
                     <CheckCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green-500" />
                     {point}
@@ -237,28 +199,25 @@ export default function LessonPage({
             </CardContent>
           </Card>
 
-          {/* Course Lessons */}
           <Card className="border-border/50">
             <CardContent className="pt-5">
-              <h3 className="text-sm font-semibold mb-3">{course.title}</h3>
+              <h3 className="text-sm font-semibold mb-3">{courseTitle}</h3>
               <div className="space-y-1.5">
-                {course.lessons.map((l, i) => (
-                  <Link
-                    key={l.id}
-                    href={`/courses/${courseId}/lessons/${l.id}`}
-                    className={cn(
-                      "flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors",
-                      l.id === lessonId
-                        ? "bg-primary/10 text-primary font-medium"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                    )}
-                  >
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-semibold">
-                      {i + 1}
-                    </span>
-                    <span className="truncate">{l.title}</span>
-                  </Link>
-                ))}
+                {course.lessons.map((l, i) => {
+                  const bnL = bnCourse?.lessons?.[l.id];
+                  const lTitle = isBn && bnL?.titleBn ? bnL.titleBn : l.title;
+                  return (
+                    <Link key={l.id} href={`/courses/${courseId}/lessons/${l.id}`}
+                      className={cn(
+                        "flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors",
+                        l.id === lessonId ? "bg-primary/10 text-primary font-medium" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      )}
+                    >
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-semibold">{i + 1}</span>
+                      <span className="truncate">{lTitle}</span>
+                    </Link>
+                  );
+                })}
               </div>
             </CardContent>
           </Card>
