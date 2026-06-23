@@ -3,7 +3,7 @@
 import { use } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { BookOpen, TrendingUp, Shield, Crosshair, Clock, ChevronRight, ArrowLeft } from "lucide-react";
+import { BookOpen, TrendingUp, Shield, Crosshair, CandlestickChart, Zap, Clock, ChevronRight, ArrowLeft } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -14,7 +14,7 @@ import { coursesBn, quizzesBn } from "@/data/courses-bn";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const courseIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  BookOpen, TrendingUp, Shield, Crosshair,
+  BookOpen, TrendingUp, Shield, Crosshair, CandlestickChart, Zap,
 };
 
 export default function CoursePage({ params }: { params: Promise<{ courseId: string }> }) {

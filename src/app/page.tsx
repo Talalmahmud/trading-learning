@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, TrendingUp, Shield, Crosshair, ArrowRight, ChevronRight, BarChart2, Target, Award } from "lucide-react";
+import { BookOpen, TrendingUp, Shield, Crosshair, CandlestickChart, Zap, ArrowRight, ChevronRight, BarChart2, Target, Award } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,13 +10,13 @@ import { courses } from "@/data/courses";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const courseIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  BookOpen, TrendingUp, Shield, Crosshair,
+  BookOpen, TrendingUp, Shield, Crosshair, CandlestickChart, Zap,
 };
 
 const stats = [
-  { keyLabel: "home_stat_lessons", value: "20+" },
-  { keyLabel: "home_stat_courses", value: "4" },
-  { keyLabel: "home_stat_quizzes", value: "15+" },
+  { keyLabel: "home_stat_lessons", value: "34+" },
+  { keyLabel: "home_stat_courses", value: "6" },
+  { keyLabel: "home_stat_quizzes", value: "25+" },
   { keyLabel: "home_stat_glossary", value: "50+" },
 ];
 

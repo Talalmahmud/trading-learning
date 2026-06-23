@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, TrendingUp, Shield, Crosshair, Clock, ChevronRight } from "lucide-react";
+import { BookOpen, TrendingUp, Shield, Crosshair, CandlestickChart, Zap, Clock, ChevronRight } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -9,7 +9,7 @@ import { courses } from "@/data/courses";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const courseIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  BookOpen, TrendingUp, Shield, Crosshair,
+  BookOpen, TrendingUp, Shield, Crosshair, CandlestickChart, Zap,
 };
 
 const levelOrder = { Beginner: 0, Intermediate: 1, Advanced: 2 };

@@ -767,6 +767,1028 @@ Use a broker with **raw spreads + commission** rather than wide spreads. On EUR/
       },
     ],
   },
+  {
+    id: "candlestick-patterns",
+    title: "Candlestick Patterns",
+    description: "Master the most powerful single and multi-candle patterns: Engulfing, Pin Bar, Doji, Morning Star, and Evening Star.",
+    level: "Intermediate",
+    duration: "3h 00m",
+    icon: "CandlestickChart",
+    color: "from-yellow-500 to-orange-500",
+    lessons: [
+      {
+        id: "intro-to-patterns",
+        title: "Why Candlestick Patterns Work",
+        duration: "20 min",
+        keyPoints: [
+          "Candlestick patterns are visual representations of buyer vs seller battles",
+          "A pattern only has meaning in context — location matters as much as the shape",
+          "Single-candle patterns signal in one bar; multi-candle patterns need 2–3 bars to confirm",
+          "Always trade patterns at key levels, not in the middle of nowhere",
+        ],
+        content: `## Why Candlestick Patterns Work
+
+Candlestick patterns are not magic — they are **visual records of the battle between buyers and sellers** during a specific time period. Understanding *why* a pattern forms is more important than memorising its shape.
+
+### The Psychology Behind Patterns
+
+Every candle tells a story:
+
+- A candle with a **long upper wick** means buyers pushed price up, but sellers overwhelmed them and drove it back down — sellers won
+- A candle with a **long lower wick** means sellers pushed price down, but buyers stepped in hard and drove it back up — buyers won
+- A candle with a **large body and no wicks** means one side completely dominated with no contest
+
+When these battles happen at **significant price levels** (support, resistance, trend lines), they carry far more weight than if they occur in the middle of a trend.
+
+### Single vs Multi-Candle Patterns
+
+| Type | Bars Needed | Examples |
+|------|-------------|---------|
+| Single | 1 | Pin Bar, Doji, Marubozu |
+| Double | 2 | Engulfing, Tweezer Top/Bottom |
+| Triple | 3 | Morning Star, Evening Star, Three White Soldiers |
+
+### The Three Rules of Pattern Trading
+
+**Rule 1 — Location:** Only trade patterns at key support, resistance, trend lines, or moving averages. A pin bar in empty space means nothing.
+
+**Rule 2 — Direction:** Trade patterns in the direction of the higher timeframe trend unless you are specifically looking for reversals at major levels.
+
+**Rule 3 — Confirmation:** For higher probability, wait for the next candle to confirm before entering. A bullish pin bar is stronger if the next candle opens above the pin bar's high.
+
+### Timeframe Recommendations
+
+Patterns on higher timeframes carry more weight:
+- **Daily chart patterns** = most reliable, used by institutional traders
+- **4H chart patterns** = strong, suitable for swing traders
+- **1H chart patterns** = moderate, good for intraday traders
+- **15min and below** = more noise, use only with confirmation`,
+      },
+      {
+        id: "doji-patterns",
+        title: "Doji Patterns — Reading Market Indecision",
+        duration: "25 min",
+        keyPoints: [
+          "A Doji forms when open and close prices are nearly equal — neither buyers nor sellers won",
+          "The Gravestone Doji has a long upper wick — bearish signal at resistance",
+          "The Dragonfly Doji has a long lower wick — bullish signal at support",
+          "Dojis are most powerful after a strong trend move, signalling potential exhaustion",
+        ],
+        content: `## Doji Patterns — Reading Market Indecision
+
+A **Doji** is formed when the opening and closing prices of a candle are virtually the same, resulting in a very small or non-existent body. It is a signal of **market indecision** — neither buyers nor sellers could gain the upper hand.
+
+### Standard Doji
+
+\`\`\`
+    │
+   ─┼─   ← Very small or no body
+    │
+\`\`\`
+
+- Open ≈ Close
+- Has both upper and lower wicks
+- Signals **indecision** — a potential turning point, especially after a trend
+
+A single standard Doji in the middle of ranging price action means little. But a Doji **after a strong 5-candle uptrend** at resistance is a powerful warning sign.
+
+### Gravestone Doji (Bearish)
+
+\`\`\`
+    │
+    │   ← Long upper wick (sellers rejected highs)
+   ─┘   ← Open and Close at or near the low
+\`\`\`
+
+- Open, Close, and Low are all at or near the same level
+- Long upper wick shows buyers tried to push up but were completely rejected
+- **Bearish signal** — most powerful at **resistance levels** or after an uptrend
+
+**Trading setup:**
+- Enter short on break below the Gravestone Doji's low
+- Stop above the wick high
+- Target next support level
+
+### Dragonfly Doji (Bullish)
+
+\`\`\`
+   ┌─   ← Open and Close at or near the high
+    │
+    │   ← Long lower wick (buyers rejected lows)
+\`\`\`
+
+- Open, Close, and High are all at or near the same level
+- Long lower wick shows sellers pushed price down but buyers reclaimed all the ground
+- **Bullish signal** — most powerful at **support levels** or after a downtrend
+
+### Long-Legged Doji
+
+- Very long upper AND lower wicks with open ≈ close
+- Extreme indecision — the market moved dramatically in both directions and returned to start
+- Often precedes a significant move in either direction
+
+### Spinning Top
+
+- Small body (not as tiny as a Doji) with upper and lower wicks
+- Similar meaning to Doji but slightly less indecisive
+- Treat the same as a Doji in context
+
+### Key Doji Rules
+
+1. Dojis are **warning signals**, not automatic entry signals
+2. Wait for the **next candle** to confirm direction
+3. The **longer the wick**, the stronger the rejection
+4. Always consider the **higher timeframe trend** before trading`,
+      },
+      {
+        id: "pin-bar",
+        title: "Pin Bar — The Rejection Candle",
+        duration: "25 min",
+        keyPoints: [
+          "A Pin Bar has a small body and a long wick — showing sharp price rejection",
+          "Bullish Pin Bar: long lower wick, close near the top — buyers strongly rejected lows",
+          "Bearish Pin Bar: long upper wick, close near the bottom — sellers strongly rejected highs",
+          "The wick should be at least 2/3 of the total candle length for a valid pin bar",
+        ],
+        content: `## Pin Bar — The Rejection Candle
+
+The **Pin Bar** (short for Pinocchio Bar) is one of the most reliable and widely-traded candlestick patterns. It represents a sharp and decisive **rejection of a price level**.
+
+### What Makes a Valid Pin Bar?
+
+\`\`\`
+Bullish Pin Bar:          Bearish Pin Bar:
+                              │  ← Long upper wick (rejection of highs)
+   ┌─┐  ← Small body         ┌─┐  ← Small body
+   └─┘                        └─┘
+    │   ← Long lower wick
+\`\`\`
+
+**Three criteria for a valid pin bar:**
+1. **Long wick** — the wick must be at least **2×–3× the length of the body**
+2. **Small body** — close to one end of the candle
+3. **Context** — at a key level (support, resistance, moving average, trend line)
+
+### Bullish Pin Bar
+
+- Long **lower** wick
+- Small body near the **top** of the candle
+- Close is in the **upper half** of the candle range
+- **Meaning:** Sellers pushed price down hard, but buyers completely overwhelmed them and drove price back up
+- **Signal:** Potential move **upward** — buyers are in control
+
+**Best locations to trade:**
+- At support levels
+- At the 50 EMA or 200 SMA in an uptrend
+- At Fibonacci retracement levels (38.2%, 61.8%)
+- After a pullback in an existing uptrend
+
+### Bearish Pin Bar
+
+- Long **upper** wick
+- Small body near the **bottom** of the candle
+- Close is in the **lower half** of the candle range
+- **Meaning:** Buyers pushed price up hard, but sellers overwhelmed them and drove price back down
+- **Signal:** Potential move **downward** — sellers are in control
+
+### Entry Methods
+
+**Conservative (higher probability):**
+Wait for the next candle to close above the pin bar's high (bullish) or below the pin bar's low (bearish), then enter.
+
+**Aggressive (faster entry):**
+Enter at the open of the next candle after the pin bar closes. Less confirmation but better risk/reward.
+
+### Stop Placement
+
+- **Bullish pin bar:** Stop goes below the wick low (plus a 5–10 pip buffer)
+- **Bearish pin bar:** Stop goes above the wick high (plus a 5–10 pip buffer)
+
+### Minimum Reward
+
+Always target at least **1.5× your risk** (1.5:1 R:R). Pin bars with longer wicks allow for tighter stops = better R:R.`,
+      },
+      {
+        id: "engulfing-patterns",
+        title: "Engulfing Patterns",
+        duration: "30 min",
+        keyPoints: [
+          "A Bullish Engulfing candle's body completely covers the previous bearish candle's body",
+          "A Bearish Engulfing candle's body completely covers the previous bullish candle's body",
+          "The engulfing candle should be significantly larger — a bare-minimum engulf is weak",
+          "Most powerful at key support/resistance after a swing move in the opposite direction",
+        ],
+        content: `## Engulfing Patterns
+
+The Engulfing pattern is a **two-candle reversal signal** that shows a decisive shift in momentum. One side completely overwhelms the other in a single candle.
+
+### Bullish Engulfing
+
+**Structure:**
+
+\`\`\`
+Day 1 (Bearish):    Day 2 (Bullish):
+  ┌─┐                  ┌───┐
+  │ │   →              │   │  ← Larger body
+  └─┘                  └───┘
+\`\`\`
+
+- Day 1: A **bearish (red)** candle
+- Day 2: A **bullish (green)** candle whose body completely engulfs Day 1's body
+- The green candle closes **above** the high of the red candle's body
+- **Signal:** Buyers have taken over — potential reversal upward
+
+**Ideal conditions:**
+- Appears at a **support level** or at the end of a downtrend
+- Day 2 candle is **significantly larger** than Day 1 (at least 1.5× the body size)
+- Higher volume on Day 2 adds confirmation
+
+### Bearish Engulfing
+
+**Structure:**
+
+\`\`\`
+Day 1 (Bullish):    Day 2 (Bearish):
+  ┌─┐                  ┌───┐
+  │ │   →              │   │  ← Larger body
+  └─┘                  └───┘
+\`\`\`
+
+- Day 1: A **bullish (green)** candle
+- Day 2: A **bearish (red)** candle whose body completely engulfs Day 1's body
+- The red candle closes **below** the low of the green candle's body
+- **Signal:** Sellers have taken over — potential reversal downward
+
+**Ideal conditions:**
+- Appears at a **resistance level** or at the end of an uptrend
+- Day 2 candle is significantly larger than Day 1
+- Appears after multiple consecutive bullish candles (trend exhaustion)
+
+### What Makes a Strong Engulfing Pattern?
+
+| Factor | Weak | Strong |
+|--------|------|--------|
+| Size difference | Barely engulfs | 2× or larger |
+| Location | Middle of range | At key S/R level |
+| Trend context | Random | After a clear swing move |
+| Wicks on Day 2 | Long opposing wick | Small wick or none |
+
+### Trading the Engulfing Pattern
+
+**Entry:** Enter at the **open of the next candle** after the engulfing candle closes (or on a retest of the engulfing candle's midpoint)
+
+**Stop:** Below the low of the engulfing pattern (bullish) or above the high (bearish)
+
+**Target:** Previous swing high/low or next key level, minimum **1:2 R:R**
+
+### Common Mistakes
+
+- Trading engulfing patterns in the **middle of a range** with no clear level
+- Entering too early — wait for the **engulfing candle to fully close**
+- Ignoring the **size ratio** — a barely-engulfing candle is not reliable`,
+      },
+      {
+        id: "morning-star",
+        title: "Morning Star & Evening Star",
+        duration: "30 min",
+        keyPoints: [
+          "Morning Star is a 3-candle bullish reversal: big bearish candle → small indecision candle → big bullish candle",
+          "Evening Star is a 3-candle bearish reversal: big bullish candle → small indecision candle → big bearish candle",
+          "The middle candle (star) gaps or has a small body — showing indecision at the turning point",
+          "The third candle must close at least 50% into the first candle's body for confirmation",
+        ],
+        content: `## Morning Star & Evening Star
+
+These are the most powerful **three-candle reversal patterns** in forex trading, showing a complete shift in market sentiment over three sessions.
+
+### Morning Star (Bullish Reversal)
+
+**Structure:**
+
+\`\`\`
+Candle 1         Candle 2       Candle 3
+(Bearish)        (Star)         (Bullish)
+  ┌─┐
+  │ │            ┌─┐               ┌───┐
+  │ │            └─┘               │   │
+  └─┘                              └───┘
+  Big red      Small body        Big green
+              (gap ideally)
+\`\`\`
+
+**Three-candle structure:**
+1. **Candle 1** — A large **bearish** candle continuing the downtrend
+2. **Candle 2 (Star)** — A small-bodied candle (Doji or spinning top) showing indecision. Ideally gaps below Candle 1's close
+3. **Candle 3** — A large **bullish** candle that closes at least **50% into Candle 1's body**
+
+**Meaning:** Sellers pushed price down hard (C1), but momentum stopped — neither side won (C2). Then buyers overwhelmed sellers and drove price back up strongly (C3). Dawn is breaking — the "morning star."
+
+**Confirmation rule:** The third candle must recover **at least half** of the first candle's body. The deeper into Candle 1 it closes, the stronger the signal.
+
+**Ideal context:**
+- Appears after a downtrend or at a major support level
+- Candle 3 closes above a key moving average
+
+### Evening Star (Bearish Reversal)
+
+**Structure:**
+
+\`\`\`
+Candle 1         Candle 2       Candle 3
+(Bullish)        (Star)         (Bearish)
+
+  ┌───┐          ┌─┐              ┌─┐
+  │   │          └─┘              │ │
+  └───┘                           │ │
+  Big green    Small body        Big red
+              (gap ideally)
+\`\`\`
+
+**Three-candle structure:**
+1. **Candle 1** — A large **bullish** candle continuing the uptrend
+2. **Candle 2 (Star)** — A small-bodied candle showing indecision. Ideally gaps above Candle 1's close
+3. **Candle 3** — A large **bearish** candle that closes at least **50% into Candle 1's body**
+
+**Meaning:** Buyers pushed price up strongly (C1), but momentum faltered (C2). Sellers took control and drove price back down sharply (C3). Night falls — the "evening star."
+
+**Ideal context:**
+- Appears after an uptrend or at a major resistance level
+- RSI is overbought when the star forms
+
+### Trading Morning/Evening Stars
+
+| | Morning Star | Evening Star |
+|--|--|--|
+| Entry | Break above Candle 3 high | Break below Candle 3 low |
+| Stop | Below the Star (C2) low | Above the Star (C2) high |
+| Target | Previous swing high | Previous swing low |
+| Minimum R:R | 1:2 | 1:2 |
+
+### Key Validation Checklist
+
+- [ ] Candle 1 is a full-bodied candle (not a doji)
+- [ ] Candle 2 has a noticeably smaller body than Candle 1
+- [ ] Candle 3 closes at least halfway into Candle 1's body
+- [ ] Pattern appears at a **key technical level**
+- [ ] RSI confirms (overbought for Evening Star, oversold for Morning Star)`,
+      },
+      {
+        id: "patterns-in-context",
+        title: "Combining Patterns with Market Context",
+        duration: "30 min",
+        keyPoints: [
+          "A pattern alone is not a trade — the location and trend context make the difference",
+          "Patterns at key S/R on the Daily or 4H chart have 3–5× higher reliability",
+          "Confluence: pattern + key level + indicator signal = highest probability setup",
+          "Always define your stop and minimum 1:2 R:R before entering any pattern trade",
+        ],
+        content: `## Combining Patterns with Market Context
+
+The single biggest mistake new traders make is trading **patterns in isolation**. A Morning Star pattern in the middle of a ranging market is meaningless. That same pattern at a major daily support level after a 200-pip decline is a high-probability setup.
+
+### The Confluence Framework
+
+**Confluence** means multiple technical factors aligning at the same price level. The more confluence, the higher the probability.
+
+**High-confluence setup example:**
+- Daily chart: Price pulls back to major support (previous resistance)
+- 4H chart: Bullish Engulfing forms at that level
+- RSI: Oversold (below 30) and turning up
+- 50 EMA: Nearby and acting as additional support
+
+This is a **4-factor confluence** trade — far more reliable than a lone pattern.
+
+### Pattern Strength by Context
+
+| Context | Pattern Reliability |
+|---------|-------------------|
+| At major Daily S/R | Very High |
+| At 4H S/R | High |
+| At moving average in trend | Moderate-High |
+| At Fibonacci level (61.8%) | Moderate |
+| In middle of price range | Low |
+| Against the trend | Very Low |
+
+### The Multi-Timeframe Approach
+
+**Step 1 — Daily chart:** Identify the major trend and key S/R levels
+**Step 2 — 4H chart:** Find a pattern forming near those levels
+**Step 3 — 1H chart:** Fine-tune entry (optional for tighter stop)
+
+Never trade a 15-minute pattern without first checking the Daily trend. Patterns against the Daily trend have a very low success rate.
+
+### Which Pattern for Which Situation?
+
+| Situation | Best Pattern |
+|-----------|-------------|
+| End of downtrend, support level | Morning Star or Bullish Engulfing |
+| End of uptrend, resistance level | Evening Star or Bearish Engulfing |
+| Indecision after a move | Doji (wait for next candle) |
+| Sharp rejection of a level | Pin Bar |
+
+### Building a Complete Trade Plan
+
+Before entering any pattern trade, have answers to:
+
+1. **What is the Daily chart trend?** (Is this trade with or against it?)
+2. **Is the pattern at a key level?** (Support, resistance, MA, Fibonacci?)
+3. **What is my entry?** (Candle close? Break of high/low? Next open?)
+4. **Where is my stop?** (Beyond the pattern's wick or body?)
+5. **What is my target?** (At least 1:2 R:R — where is the next S/R?)
+6. **How much am I risking?** (1% of account maximum)
+
+A trade that doesn't pass all six questions should not be taken.`,
+      },
+    ],
+  },
+  {
+    id: "advanced-strategies",
+    title: "Advanced Trading Strategies",
+    description: "Master institutional-level strategies: Smart Money Concepts, ICT Silver Bullet, Supply & Demand, FVG, VWAP, Asian Range Breakout, and more.",
+    level: "Advanced",
+    duration: "4h 30m",
+    icon: "Zap",
+    color: "from-violet-500 to-purple-600",
+    lessons: [
+      {
+        id: "smc-intro",
+        title: "Smart Money Concepts (SMC) — Introduction",
+        duration: "35 min",
+        keyPoints: [
+          "SMC studies institutional traders (banks, hedge funds) — they move the market, not retail",
+          "Market Structure: Uptrend = HH + HL; Downtrend = LH + LL",
+          "Break of Structure (BOS) confirms trend continuation in the same direction",
+          "Change of Character (CHoCH) signals a possible trend reversal — the first warning sign",
+          "XAUUSD (Gold) shows the clearest SMC setups due to institutional participation",
+        ],
+        content: `## Smart Money Concepts (SMC) — Introduction
+
+Smart Money Concepts is an institutional trading methodology that tracks how **banks, hedge funds, and central banks** — the entities with enough volume to actually move markets — place and execute their orders.
+
+Retail traders lose money largely because they trade *against* institutional order flow without realising it. SMC teaches you to read the footprints these institutions leave and trade **alongside them**, not against them.
+
+### Why Institutions Are Different
+
+| Factor | Retail Trader | Institution |
+|--------|--------------|-------------|
+| Capital | $1,000–$100,000 | $100M–$100B |
+| Order size | 0.01–5 lots | 500–50,000 lots |
+| Can fill instantly? | Yes | No — must accumulate over time |
+| Moves the market? | No | Yes |
+
+Because institutions cannot fill billion-dollar orders at a single price, they must **engineer liquidity** — create conditions where enough retail traders take the opposite side so the institution can fill their position.
+
+### Market Structure
+
+The foundation of SMC is reading market structure — the pattern of swing highs and lows:
+
+**Uptrend (Bullish Structure):**
+Higher High (HH) → Higher Low (HL) → Higher High (HH) → Higher Low (HL)
+
+**Downtrend (Bearish Structure):**
+Lower High (LH) → Lower Low (LL) → Lower High (LH) → Lower Low (LL)
+
+### Break of Structure (BOS)
+
+A **BOS** occurs when price breaks and closes beyond the most recent swing high (in an uptrend) or swing low (in a downtrend).
+
+- **Bullish BOS:** Price breaks above the last HH → uptrend continues
+- **Bearish BOS:** Price breaks below the last LL → downtrend continues
+
+A BOS confirms the current trend is still intact and gives you a bias for the direction to trade.
+
+### Change of Character (CHoCH)
+
+A **CHoCH** (pronounced "choch") is the first sign that a trend is potentially reversing:
+
+- **In an uptrend:** Price breaks below the most recent HL (higher low) — this is the first lower low
+- **In a downtrend:** Price breaks above the most recent LH (lower high) — this is the first higher high
+
+CHoCH does NOT confirm reversal — it simply warns you. Look for additional confirmation (Order Block, FVG) before entering against the prior trend.
+
+### Buy Example on XAUUSD
+
+1. Gold is in an uptrend: HH → HL → HH forming
+2. Price pulls back — creating a potential HL
+3. Price enters a **bullish Order Block** (the last bearish candle before a significant bullish move)
+4. A bullish confirmation candle forms inside the OB
+5. Enter long — target the next HH area
+6. Stop below the OB low
+
+The Daily and 4H charts on XAUUSD show the cleanest SMC setups because Gold is heavily traded by central banks and large funds.`,
+      },
+      {
+        id: "order-blocks",
+        title: "Order Blocks & Fair Value Gaps (OB + FVG)",
+        duration: "35 min",
+        keyPoints: [
+          "An Order Block is the last opposing candle before a strong impulsive move — where institutions entered",
+          "Bullish OB: last bearish candle before a strong bullish move upward",
+          "Bearish OB: last bullish candle before a strong bearish move downward",
+          "A Fair Value Gap (FVG) is a 3-candle price imbalance — the middle candle's range is not overlapped",
+          "Price frequently retraces into FVGs to 'fill' them before continuing in trend direction",
+        ],
+        content: `## Order Blocks & Fair Value Gaps (OB + FVG)
+
+These are the two most important entry tools in the SMC framework. Together they give you precise, high-probability entry points aligned with institutional activity.
+
+### Order Blocks (OB)
+
+An **Order Block** is the last opposing candle (or cluster of candles) before a significant impulsive move. It represents the price level where institutions placed their bulk orders.
+
+**Why does price return to Order Blocks?**
+Because institutions filled only *part* of their order at that level. When price returns, they continue filling the rest — creating a self-fulfilling support or resistance.
+
+#### Identifying a Bullish Order Block
+
+1. Find a significant **bullish impulsive move** (3+ strong green candles)
+2. Look at the candle immediately **before** that move
+3. If it is bearish (red), that entire candle is the **Bullish OB**
+4. The OB zone is defined by the **open and close** of that bearish candle (or the high/low for a wider version)
+
+**Valid Bullish OB requires:**
+- The move away from the OB must break structure (BOS or CHoCH)
+- The OB should be at a key area (near a swing low, discount zone)
+- Price should NOT have returned to the OB yet (fresh OB = stronger)
+
+#### Identifying a Bearish Order Block
+
+1. Find a significant **bearish impulsive move** (3+ strong red candles)
+2. The last **bullish candle** before that move is the **Bearish OB**
+3. When price returns to the OB, look for bearish rejection
+
+### Fair Value Gaps (FVG)
+
+An **FVG** is a price imbalance created when institutions move price so aggressively that there are no overlapping wicks between three consecutive candles.
+
+\`\`\`
+Bullish FVG structure:
+Candle 1:  ───┐
+               │ ← Candle 1 high
+               │
+        ╔══════╗  ← FVG ZONE (gap between C1 high and C3 low)
+        ║ GAP  ║
+        ╚══════╝
+               │ ← Candle 3 low
+Candle 3:  ───┘
+\`\`\`
+
+- **Bullish FVG:** Candle 3's low is higher than Candle 1's high — gap between them
+- **Bearish FVG:** Candle 3's high is lower than Candle 1's low — gap between them
+
+#### Why FVGs Fill
+
+Price left a zone without trading at those levels — no orders were executed there. When price returns, resting orders at those levels attract execution. Markets seek **efficiency** — FVGs represent inefficiency that often gets corrected.
+
+### Combining OB + FVG
+
+The highest-probability setup in SMC:
+
+1. Identify the trend direction (BOS confirms)
+2. Find a **bullish OB** in a pullback area
+3. Look for an **FVG** either inside or just above the OB
+4. When price retraces into the OB/FVG zone, watch for a bullish entry signal
+5. Enter with stop below the OB low, target the next swing high
+
+**Rule of thumb:** OB gives the zone, FVG gives the precision entry within the zone.`,
+      },
+      {
+        id: "ict-silver-bullet",
+        title: "ICT Silver Bullet Strategy",
+        duration: "30 min",
+        keyPoints: [
+          "Developed by Michael Huddleston (ICT) — one of the most respected trading educators",
+          "Trades two specific windows: London 03:00–04:00 AM EST, New York 10:00–11:00 AM EST",
+          "Step 1: Mark the session high and low before the Silver Bullet window opens",
+          "Step 2: Wait for a liquidity sweep of the session high or low",
+          "Step 3: Wait for a Market Structure Shift (MSS) on a lower timeframe",
+          "Step 4: Enter on a Fair Value Gap retracement — target 1:2 or 1:3 R:R",
+        ],
+        content: `## ICT Silver Bullet Strategy
+
+The **ICT Silver Bullet** was developed by Michael Huddleston, known online as "Inner Circle Trader" (ICT). It is one of the most specific and reproducible institutional strategies, targeting two precise 1-hour windows each trading day.
+
+### Why These Time Windows?
+
+Institutional algorithms execute orders at specific times. The Silver Bullet windows align with:
+- **London Silver Bullet (03:00–04:00 AM EST / 08:00–09:00 UTC):** The opening of the London killzone — high institutional activity
+- **New York Silver Bullet (10:00–11:00 AM EST / 15:00–16:00 UTC):** The New York open killzone — highest volatility of the US session
+
+### Step-by-Step Rules
+
+**Step 1 — Mark the session high and low**
+Before the Silver Bullet window opens, mark the high and low of the current session (Asian session highs/lows for London Silver Bullet; pre-market highs/lows for NY Silver Bullet).
+
+**Step 2 — Wait for a Liquidity Sweep**
+Inside the 1-hour window, watch for price to **sweep** above the session high (taking buy-stops) or below the session low (taking sell-stops). This is institutions triggering retail stop orders to fill their own orders in the opposite direction.
+
+**Step 3 — Wait for Market Structure Shift (MSS)**
+After the sweep, drop to a lower timeframe (1-min or 5-min). Look for a **Market Structure Shift** — the first sign that price is reversing direction. This confirms the sweep was institutional and not a genuine breakout.
+
+**Step 4 — Enter on Fair Value Gap**
+After the MSS, price will often create an FVG as it aggressively moves in the new direction. Wait for price to **retrace into the FVG** and enter there.
+
+### Entry Details
+
+| | Bullish Silver Bullet | Bearish Silver Bullet |
+|--|--|--|
+| Sweep | Below session low | Above session high |
+| MSS | Price breaks a recent lower high | Price breaks a recent higher low |
+| Entry | Into bullish FVG on retracement | Into bearish FVG on retracement |
+| Stop | Below the swing low (liquidity sweep low) | Above the swing high (liquidity sweep high) |
+| Target 1 | 1:2 R:R | 1:2 R:R |
+| Target 2 | 1:3 R:R | 1:3 R:R |
+
+### Why It's Popular with Prop Firm Traders
+
+Prop firms (FTMO, MyForexFunds, etc.) require disciplined, rules-based trading with strict drawdown limits. The Silver Bullet is:
+- **Time-limited** — you only trade in specific 1-hour windows, preventing overtrading
+- **Clear rules** — sweep → MSS → FVG retracement, no ambiguity
+- **Defined risk** — stop is always the sweep low/high
+- **High R:R** — targeting 1:2 minimum means you can win with 35-40% accuracy
+
+### Best Instruments
+XAUUSD (Gold), EUR/USD, GBP/USD, NAS100, US30 — all show clean Silver Bullet setups during these windows.`,
+      },
+      {
+        id: "liquidity-grab",
+        title: "Liquidity Grab + Market Structure Shift",
+        duration: "30 min",
+        keyPoints: [
+          "Liquidity pools form at obvious swing highs and lows where retail stop orders cluster",
+          "Banks 'grab' this liquidity by temporarily spiking price above/below these levels",
+          "After the grab, price aggressively reverses — this reversal is the opportunity",
+          "A Market Structure Shift (MSS) on a lower timeframe confirms the reversal is real",
+          "The retracement entry offers the best R:R — stop just beyond the grab, target the structural high/low",
+        ],
+        content: `## Liquidity Grab + Market Structure Shift
+
+This is one of the **highest-probability setups** in institutional trading. It exploits a fundamental truth: banks and hedge funds need large amounts of liquidity to fill their enormous orders — and retail traders provide it by placing stop losses at obvious levels.
+
+### Understanding Liquidity
+
+**Liquidity** in trading means available orders on the other side of your trade. To buy a billion dollars worth of XAUUSD, an institution needs a billion dollars worth of sell orders to match against.
+
+Where do retail traders place their sell orders (stop losses)? **Below obvious swing lows.**
+Where do retail traders place their buy orders (stop losses)? **Above obvious swing highs.**
+
+These clusters of stop orders are called **liquidity pools** and they are targets for institutions.
+
+### Types of Liquidity
+
+- **Sell-side liquidity (SSL):** Below swing lows, below equal lows, below support. Institutions buy here (triggering retail sell stops provides the liquidity for their buy orders)
+- **Buy-side liquidity (BSL):** Above swing highs, above equal highs, above resistance. Institutions sell here (triggering retail buy stops provides liquidity for their sell orders)
+
+### The Liquidity Grab (Stop Hunt)
+
+\`\`\`
+Buy Setup (Grab of sell-side liquidity):
+
+Previous swing low:  ─────────────────────
+                     ↓ Price sweeps below
+Stop hunt low:       ─── ✗ (retail stops triggered)
+                     ↑ Price reverses AGGRESSIVELY upward
+Market Structure Shift on lower TF
+Enter long on retracement
+\`\`\`
+
+**The anatomy:**
+1. Price approaches a **significant swing low** (visible on the chart — "obvious" is key)
+2. Price briefly spikes **below** the low, triggering all stop orders clustered there
+3. The spike provides institutional buy orders their fill
+4. Price **aggressively reverses upward** — a bullish displacement
+5. On a lower timeframe (5-min or 1-min), a **Market Structure Shift** forms
+
+### Market Structure Shift (MSS) Confirmation
+
+After the liquidity grab, drop to a 5-min or 1-min chart:
+1. After the aggressive move up, price will pull back
+2. Watch for a **swing high** to form on the lower timeframe
+3. When price breaks **above** that swing high → **bullish MSS confirmed**
+4. Now enter long on the first FVG or the 50% retracement of the displacement
+
+### Entry, Stop, Target
+
+**Buy (after grab of sell-side liquidity):**
+- Entry: FVG or 50% of the bullish displacement candle
+- Stop: Below the liquidity grab low (2–5 pips buffer)
+- Target 1: Previous swing high (BSL)
+- Target 2: Next significant BSL above
+
+**Sell (after grab of buy-side liquidity):** Reverse the above.
+
+### Key Insight
+
+Banks often move price into a liquidity pool, grab the stops, reverse, and then run to the liquidity pool on the opposite side. Understanding this allows you to:
+1. Not get stopped out on the sweep
+2. Enter after the sweep for the real move`,
+      },
+      {
+        id: "supply-demand",
+        title: "Supply and Demand Zones",
+        duration: "30 min",
+        keyPoints: [
+          "Supply and Demand zones are superior to traditional S/R — they show WHERE the big orders were placed",
+          "Demand Zone: the area where a strong bullish move originated — institutions bought here",
+          "Supply Zone: the area where a strong bearish move originated — institutions sold here",
+          "Fresh (untested) zones are far stronger than zones that have already been revisited",
+          "Use higher timeframe zones (Daily, 4H) as the primary filter for entries on 1H or 15-min",
+        ],
+        content: `## Supply and Demand Zones
+
+Supply and Demand analysis is the institutional alternative to traditional support and resistance. While S/R marks where price *bounced* in the past, S&D marks where institutions *placed their large orders* — and those orders don't disappear after the first test.
+
+### Why S&D is Better Than Traditional S/R
+
+| Traditional S/R | Supply & Demand |
+|----------------|-----------------|
+| Marks where price bounced | Marks where institutions placed orders |
+| Lines on a chart | Zones (boxes) with a body |
+| Any timeframe bounce | Requires impulsive departure |
+| Gets weaker over time | Stays strong until tested |
+
+### How a Demand Zone Forms
+
+1. Price is moving sideways or mildly up
+2. Suddenly, a **strong impulsive bullish move** begins (3+ strong green candles with little pullback)
+3. The **consolidation area just before** that impulsive move is the **Demand Zone**
+4. Institutions left unfilled buy orders there — when price returns, they fill more
+
+**Identifying the zone:**
+- Mark from the **last bearish candle** before the impulsive move (OB)
+- To the **first bullish candle** of the impulsive move
+- This forms a rectangular box on your chart
+
+### How a Supply Zone Forms
+
+1. Price is moving sideways or mildly down
+2. A **strong impulsive bearish move** begins
+3. The consolidation area just before that drop is the **Supply Zone**
+4. Mark from the last bullish candle before the drop to the first bearish candle
+
+### Zone Strength Criteria
+
+| Factor | Weak Zone | Strong Zone |
+|--------|-----------|-------------|
+| Departure | Gradual | Explosive (gap-like) |
+| Time at zone | Long consolidation | Quick departure |
+| Tests | Already tested twice | Fresh (never returned) |
+| Timeframe | 15-min or lower | Daily or 4H |
+| Distance traveled | 20 pips | 200+ pips |
+
+### Trading the Demand Zone (Buy)
+
+1. Identify a **fresh Daily or 4H demand zone**
+2. Mark the zone boundaries on your chart
+3. Wait for price to **retrace into** the zone
+4. Look for **bullish confirmation** on a lower timeframe (1H or 15-min):
+   - Pin Bar with long lower wick
+   - Bullish Engulfing
+   - Doji followed by bullish candle
+5. Enter long — stop below the zone low (plus buffer)
+6. Target the next supply zone or previous high
+
+### Trading the Supply Zone (Sell)
+
+Reverse the above — enter short when price returns to a fresh supply zone with bearish confirmation.
+
+### Golden Rules
+
+1. **Only trade fresh (untested) zones** — once a zone has been visited twice, it's exhausted
+2. **Higher timeframe zones > lower timeframe zones** — a Daily zone beats a 15-min zone every time
+3. **The sharper the departure, the stronger the zone** — a 100-pip move away creates a stronger zone than a 20-pip move
+4. **Enter inside the zone, not at its edge** — this improves R:R significantly`,
+      },
+      {
+        id: "vwap-strategy",
+        title: "VWAP Strategy",
+        duration: "25 min",
+        keyPoints: [
+          "VWAP = Volume Weighted Average Price — the average price weighted by volume, reset daily",
+          "Price above VWAP = bullish bias; Price below VWAP = bearish bias",
+          "VWAP acts as a dynamic intraday support/resistance level",
+          "Best entry: wait for price to pull back TO VWAP, then trade in the trend direction",
+          "Most effective on indices (NAS100, US30), Gold (XAUUSD), and high-volume currency pairs",
+        ],
+        content: `## VWAP Strategy
+
+**VWAP (Volume Weighted Average Price)** is the average price at which all trades for a given instrument have been executed during the day, weighted by volume. It is one of the most important intraday benchmarks used by institutional traders and algorithmic systems.
+
+### What VWAP Tells You
+
+\`\`\`
+Formula:
+VWAP = Σ(Price × Volume) / Σ(Volume)
+\`\`\`
+
+In plain English: if the current price is **above VWAP**, buyers have been in control and the day is bullish. If price is **below VWAP**, sellers have dominated.
+
+Your broker's platform or TradingView will calculate VWAP automatically. It resets at the start of each trading day.
+
+### VWAP as Dynamic Support/Resistance
+
+Institutional algorithms are programmed to:
+- **Buy near VWAP** when the overall direction is bullish
+- **Sell near VWAP** when the overall direction is bearish
+
+This creates a self-fulfilling dynamic — VWAP acts as a **magnetic support/resistance** line throughout the trading day.
+
+### The Four Scenarios
+
+**Scenario 1 — Bullish pullback to VWAP (Buy):**
+- The session opened bullish (price moved up in the first 30 min)
+- Price has pulled back to VWAP
+- Watch for a bullish rejection candle at VWAP (Pin Bar, Engulfing)
+- Enter long — target the session high or +1σ VWAP band
+- Stop below VWAP (or below the rejection candle low)
+
+**Scenario 2 — Bearish pullback to VWAP (Sell):**
+- The session opened bearish
+- Price pulls back up to VWAP
+- Watch for bearish rejection at VWAP
+- Enter short — target the session low or -1σ VWAP band
+- Stop above VWAP
+
+**Scenario 3 — Price crosses above VWAP (Momentum Buy):**
+- Price has been below VWAP, crosses above with a large candle
+- After a minor pullback, price holds above VWAP
+- Enter long — indicates intraday shift of control to buyers
+
+**Scenario 4 — VWAP Reclaim Failure (Short):**
+- Price attempts to cross above VWAP but fails and closes back below
+- Strong bearish signal — institutions rejected the attempt to flip bullish
+- Enter short
+
+### VWAP Bands (1σ and 2σ)
+
+Many platforms plot standard deviation bands around VWAP:
+- **+1σ / -1σ:** 68% of price action falls within these bands. Extended moves to these bands often see mean-reversion back to VWAP
+- **+2σ / -2σ:** Extreme levels — price rarely stays beyond 2σ for long
+
+### Best Instruments and Times
+
+| Instrument | Why VWAP Works Well |
+|------------|---------------------|
+| NAS100, US30 | Heavy algorithmic trading respects VWAP |
+| XAUUSD | Institutional daily volumes anchor to VWAP |
+| EUR/USD, GBP/USD | High liquidity, volume-driven intraday movement |
+| Low-liquidity pairs | VWAP unreliable — avoid |
+
+**Best time:** 30 minutes after the London or New York open, once the initial volatility settles and VWAP becomes a meaningful reference.`,
+      },
+      {
+        id: "asian-range-breakout",
+        title: "Asian Range Breakout",
+        duration: "25 min",
+        keyPoints: [
+          "The Asian session (00:00–06:00 GMT) is low-volatility — price consolidates in a tight range",
+          "Mark the Asian session high and low before the London open",
+          "London open (07:00 GMT) often breaks out of the Asian range with momentum",
+          "Trade the breakout + retest for the safest entry",
+          "Works best on XAUUSD, GBP/USD, EUR/USD — pairs with strong London participation",
+        ],
+        content: `## Asian Range Breakout
+
+The Asian Range Breakout strategy exploits a structural daily pattern in the forex market: the Asian session (Tokyo) is **low volatility**, price consolidates in a tight range, and then the **London session breaks out** of that range with institutional volume.
+
+### Why the Asian Session Ranges
+
+The Tokyo/Sydney session (00:00–06:00 GMT) is characterised by:
+- Lower trading volume compared to London and New York
+- Limited participation from major banks (European and US desks are closed)
+- Price moves sideways, creating **equal highs and equal lows** — which are liquidity pools
+- The range is typically 20–50 pips for major pairs, 100–300 pips for XAUUSD
+
+### Step-by-Step Setup
+
+**Step 1 — Mark the Asian Range**
+At 06:00–06:30 GMT, draw a **rectangle** on your chart from the Asian session's lowest low to its highest high.
+
+**Step 2 — Wait for London Open (07:00 GMT)**
+London open brings a surge of institutional volume. The algorithms will target the liquidity resting just above the Asian high (buy-stops) or below the Asian low (sell-stops).
+
+**Step 3 — Watch the Breakout**
+- **Bullish breakout:** A strong candle closes above the Asian high
+- **Bearish breakout:** A strong candle closes below the Asian low
+
+**Step 4 — Entry Methods**
+
+*Aggressive (breakout entry):*
+- Enter immediately when a candle closes beyond the Asian range boundary
+- Stop inside the Asian range (at the midpoint or opposite boundary)
+- Target: 1.5× to 2× the Asian range width projected from the breakout
+
+*Conservative (retest entry):*
+- Wait for price to break out AND return to retest the broken Asian boundary
+- Retest acts as new support (bullish breakout) or new resistance (bearish breakout)
+- Enter at the retest with a tight stop just inside the range
+- This entry has a better R:R but some breakouts don't retest
+
+### Target Calculation
+
+\`\`\`
+Asian Range = High − Low = 200 pips (XAUUSD example)
+Breakout above Asian High
+Target 1 = Asian High + (200 × 1.5) = Asian High + 300 pips
+Target 2 = Asian High + (200 × 2.0) = Asian High + 400 pips
+\`\`\`
+
+### Filters to Increase Probability
+
+1. **News filter:** Avoid days with major USD news (NFP, FOMC, CPI) — unpredictable volatility distorts the pattern
+2. **Range size:** Only trade when the Asian range is at least 80 pips for XAUUSD, 20 pips for EUR/USD (too tight = unreliable breakout)
+3. **No range chop:** If the Asian session itself was volatile with multiple false breaks, the setup is less clean
+4. **Tuesday–Thursday only:** Monday gaps and Friday thin liquidity can distort the pattern
+
+### Best Pairs
+
+| Pair | Why It Works |
+|------|-------------|
+| XAUUSD | Wide Asian range, explosive London moves |
+| GBP/USD | High London participation, strong breakouts |
+| EUR/USD | Tight spreads, reliable range structure |
+| GBP/JPY | Volatile — large ranges, but wider stops needed |`,
+      },
+      {
+        id: "triple-confluence",
+        title: "Triple Confluence Strategy",
+        duration: "25 min",
+        keyPoints: [
+          "Confluence means multiple technical factors agree at the same level — greatly increasing probability",
+          "Three pillars: (1) Market Structure, (2) EMA 20/50, (3) RSI 50 level",
+          "Buy: Uptrend + EMA20 above EMA50 + RSI above 50 + pullback to support + bullish confirmation",
+          "Sell: Downtrend + EMA20 below EMA50 + RSI below 50 + pullback to resistance + bearish confirmation",
+          "Add a candlestick pattern (Pin Bar or Engulfing) for maximum confidence — 4-factor confluence",
+        ],
+        content: `## Triple Confluence Strategy
+
+The Triple Confluence Strategy is a systematic, rule-based approach that requires three independent technical factors to align before a trade is taken. By demanding multiple confirmations, it filters out the majority of false signals and keeps you on the right side of the market.
+
+### The Three Pillars
+
+**Pillar 1 — Market Structure**
+Establishes the trend direction:
+- Uptrend: price making Higher Highs and Higher Lows
+- Downtrend: price making Lower Highs and Lower Lows
+- Sideways: no clear structure → **no trade**
+
+**Pillar 2 — EMA 20 / EMA 50 Alignment**
+Confirms the trend with moving averages:
+- Bullish: EMA 20 is **above** EMA 50 (faster MA above slower MA)
+- Bearish: EMA 20 is **below** EMA 50
+- Crossing: EMAs recently crossed → **wait for confirmation, don't enter yet**
+
+**Pillar 3 — RSI 50 Level**
+Filters momentum direction:
+- RSI above 50 → bullish momentum
+- RSI below 50 → bearish momentum
+- RSI near 50 → neutral → **avoid entering**
+
+### Full Buy Setup (All Three Required)
+
+✅ **Market Structure:** Uptrend confirmed (HH + HL pattern visible)
+✅ **EMA:** EMA 20 above EMA 50 (both ideally pointing up)
+✅ **RSI:** Above 50 (momentum is bullish)
+✅ **Trigger:** Price pulls back to a support level (previous HL, EMA 20, or key S/R)
+✅ **Confirmation:** A bullish candlestick pattern forms at the support (Pin Bar, Engulfing, Morning Star)
+
+**Enter:** On the close of the confirmation candle (or break of its high)
+**Stop:** Below the swing low of the pullback (the HL)
+**Target:** At least 1:2 R:R — next swing high or resistance level
+
+### Full Sell Setup (All Three Required)
+
+✅ **Market Structure:** Downtrend confirmed (LH + LL pattern visible)
+✅ **EMA:** EMA 20 below EMA 50 (both ideally pointing down)
+✅ **RSI:** Below 50 (momentum is bearish)
+✅ **Trigger:** Price pulls back to resistance (previous LH, EMA 20, or key S/R)
+✅ **Confirmation:** Bearish candlestick pattern at resistance (Bearish Engulfing, Pin Bar, Evening Star)
+
+**Enter:** On close of confirmation candle
+**Stop:** Above the swing high of the pullback (the LH)
+**Target:** 1:2 or 1:3 R:R — next swing low or support level
+
+### Adding a Fourth Factor — Maximum Confluence
+
+For the absolute highest-probability setups, add a **4th factor**:
+
+✅ Price is at a Supply/Demand zone OR Order Block at the pullback level
+
+A trade with all four: Market Structure + EMA alignment + RSI + OB/S&D zone = the type of setup that experienced traders wait for rather than force.
+
+### Quick Reference Table
+
+| Factor | Bullish | Bearish |
+|--------|---------|---------|
+| Market Structure | HH + HL | LH + LL |
+| EMA 20 vs EMA 50 | 20 above 50 | 20 below 50 |
+| RSI | Above 50 | Below 50 |
+| Entry trigger | Bullish pattern at support | Bearish pattern at resistance |
+| Stop | Below swing low | Above swing high |
+| Target | 1:2 to 1:3 R:R | 1:2 to 1:3 R:R |`,
+      },
+    ],
+  },
 ];
 
 export const glossaryTerms = [
@@ -966,6 +1988,120 @@ export const quizzes = [
         options: ["1:0.5", "1:1", "1:1.5 or better", "1:5"],
         correct: 2,
         explanation: "At 40% win rate with 1:1.5 R:R: (40 × 1.5) - (60 × 1) = 60 - 60 = 0 (break even). You need better than 1:1.5 to profit. At 1:2: (40×2)-(60×1) = 80-60 = +20.",
+      },
+    ],
+  },
+  {
+    id: "candlestick-patterns-quiz",
+    title: "Candlestick Patterns Quiz",
+    courseId: "candlestick-patterns",
+    questions: [
+      {
+        id: "q1",
+        question: "What does a Doji candlestick signal?",
+        options: ["Strong bullish momentum", "Market indecision — open and close are nearly equal", "A confirmed downtrend reversal", "High trading volume"],
+        correct: 1,
+        explanation: "A Doji forms when the opening and closing prices are virtually the same. It signals market indecision and is most significant after a strong trend move.",
+      },
+      {
+        id: "q2",
+        question: "What makes a Bullish Engulfing pattern valid?",
+        options: [
+          "A small green candle follows a red candle",
+          "The green candle's body completely covers the previous red candle's body",
+          "Three consecutive green candles appear",
+          "A Doji appears between two large candles",
+        ],
+        correct: 1,
+        explanation: "In a Bullish Engulfing pattern, the second (green/bullish) candle's body must completely engulf the body of the first (red/bearish) candle — showing buyers overwhelmed sellers.",
+      },
+      {
+        id: "q3",
+        question: "In a bearish Pin Bar, where is the long wick located?",
+        options: ["Below the body (lower wick)", "Above the body (upper wick)", "On both sides equally", "There is no wick"],
+        correct: 1,
+        explanation: "A bearish Pin Bar has a long upper wick. It shows buyers pushed price up, but sellers overwhelmed them and drove price back down — a rejection of higher prices.",
+      },
+      {
+        id: "q4",
+        question: "What is the correct structure of a Morning Star pattern?",
+        options: [
+          "Small bearish candle → Large bullish candle → Doji",
+          "Large bearish candle → Small indecision candle → Large bullish candle",
+          "Large bullish candle → Doji → Large bearish candle",
+          "Three consecutive bullish candles",
+        ],
+        correct: 1,
+        explanation: "A Morning Star is a 3-candle bullish reversal: (1) Large bearish candle, (2) Small-bodied star/Doji showing indecision, (3) Large bullish candle closing at least 50% into candle 1.",
+      },
+      {
+        id: "q5",
+        question: "A Gravestone Doji appearing at a resistance level signals what?",
+        options: ["A strong bullish continuation", "A potential bearish reversal — sellers rejected higher prices", "Market is ranging sideways", "A bullish breakout is imminent"],
+        correct: 1,
+        explanation: "The Gravestone Doji has its open, close, and low all near the same level with a long upper wick. At resistance, it means buyers tried to push up but sellers completely rejected the move — a bearish signal.",
+      },
+    ],
+  },
+  {
+    id: "advanced-strategies-quiz",
+    title: "Advanced Trading Strategies Quiz",
+    courseId: "advanced-strategies",
+    questions: [
+      {
+        id: "q1",
+        question: "What does CHoCH (Change of Character) signal in SMC?",
+        options: [
+          "The trend is strongly continuing in the same direction",
+          "A potential trend reversal — the first structural break against the prior trend",
+          "A Break of Structure confirming the trend",
+          "An Order Block has been formed",
+        ],
+        correct: 1,
+        explanation: "CHoCH is the first sign a trend may be reversing. In an uptrend, a CHoCH occurs when price breaks below the most recent Higher Low — creating the first Lower Low. It's a warning, not a confirmed reversal.",
+      },
+      {
+        id: "q2",
+        question: "In the ICT Silver Bullet strategy, what happens AFTER the liquidity sweep?",
+        options: [
+          "Immediately enter in the direction of the sweep",
+          "Wait for a Market Structure Shift, then enter on a Fair Value Gap retracement",
+          "Mark a new session high and low and wait",
+          "Enter at the midpoint of the session range",
+        ],
+        correct: 1,
+        explanation: "After the liquidity sweep, you wait for a Market Structure Shift (MSS) on a lower timeframe to confirm the reversal. Then enter on a retracement into the Fair Value Gap created by the aggressive reversal move.",
+      },
+      {
+        id: "q3",
+        question: "What is a Fair Value Gap (FVG)?",
+        options: [
+          "The difference between bid and ask price",
+          "A price imbalance where 3 consecutive candles leave a gap that is not overlapped",
+          "A gap between the Daily open and previous close",
+          "The gap between EMA 20 and EMA 50",
+        ],
+        correct: 1,
+        explanation: "An FVG is a 3-candle formation where Candle 3's low is higher than Candle 1's high (bullish FVG) or Candle 3's high is lower than Candle 1's low (bearish FVG). It represents a price imbalance that markets often return to fill.",
+      },
+      {
+        id: "q4",
+        question: "In the Asian Range Breakout, which session typically breaks out of the Asian range?",
+        options: ["New York session", "Tokyo continuation", "London open", "Sydney close"],
+        correct: 2,
+        explanation: "The London open (07:00 GMT) is when institutional volume from European banks enters the market. This surge of volume typically breaks the tight Asian session range in a directional move.",
+      },
+      {
+        id: "q5",
+        question: "In the Triple Confluence strategy, what does RSI above 50 indicate?",
+        options: [
+          "The market is overbought and will reverse soon",
+          "Bullish momentum is dominant — confirms the buy bias",
+          "A bearish divergence is forming",
+          "The trade should be avoided",
+        ],
+        correct: 1,
+        explanation: "In the Triple Confluence strategy, RSI above 50 confirms bullish momentum. Combined with an uptrend in market structure and EMA 20 above EMA 50, it provides three independent confirmations that bias is to the upside.",
       },
     ],
   },

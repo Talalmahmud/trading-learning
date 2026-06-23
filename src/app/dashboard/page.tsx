@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, TrendingUp, Shield, Crosshair, Trophy, Target, CheckCircle, Clock } from "lucide-react";
+import { BookOpen, TrendingUp, Shield, Crosshair, CandlestickChart, Zap, Trophy, Target, CheckCircle, Clock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +14,7 @@ import { coursesBn, quizzesBn } from "@/data/courses-bn";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const courseIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  BookOpen, TrendingUp, Shield, Crosshair,
+  BookOpen, TrendingUp, Shield, Crosshair, CandlestickChart, Zap,
 };
 
 type ProgressData = {
